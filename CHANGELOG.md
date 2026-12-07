@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.2.0](https://github.com/joabssilveira/licensemanager-lib-common-ts/compare/v1.1.4...v1.2.0) (2026-12-07)
+
+
+### Features
+
+* webhook on license provider ([a1d1247](https://github.com/joabssilveira/licensemanager-lib-common-ts/commit/a1d12476c5e3d823532335627ed60064a78dfba3))
+
 ### [1.1.4](https://github.com/joabssilveira/licensemanager-lib-common-ts/compare/v1.1.3...v1.1.4) (2026-11-28)
 
 ### [1.1.3](https://github.com/joabssilveira/licensemanager-lib-common-ts/compare/v1.1.2...v1.1.3) (2026-11-28)
