@@ -1,5 +1,10 @@
 import { AgentType, IIntegrationClient, IUserSharedData, IWorkgroupUnit } from 'datacenter-lib-common-ts';
 
+export interface ILicenseProviderWebhook {
+  uuid: string, 
+  url: string,
+}
+
 export interface ILicenseProvider {
   tags?: string,
 
@@ -9,6 +14,8 @@ export interface ILicenseProvider {
   resources?: ILicenseResource[], // virtual children
   // packagesDef?: ILicensePackageDef[], // virtual children
   licensesDef?: ILicenseDef[], // virtual children
+
+  webhooks?: ILicenseProviderWebhook[]
 }
 
 export enum LicenseCycleType {
@@ -132,48 +139,47 @@ export interface ILicenseDef {
 export interface IUserLicenseCycleTypeData {
   type: LicenseCycleType,
 }
+export interface IUserLicenseCycleTypeDataDueAt extends IUserLicenseCycleTypeData {
+  endAtDateUnix: number,
+}
+
 export interface IUserLicenseCycleTypeData_unlimited extends IUserLicenseCycleTypeData {
   type: LicenseCycleType.unlimited,
 
   startAtDateUnix: number,
 }
-export interface IUserLicenseCycleTypeData_limitTime extends IUserLicenseCycleTypeData {
+export interface IUserLicenseCycleTypeData_limitTime extends IUserLicenseCycleTypeData, IUserLicenseCycleTypeDataDueAt {
   type: LicenseCycleType.limitTime,
 
   startAtDateUnix: number,
-  endAtDateUnix: number,
 }
-export interface IUserLicenseCycleTypeData_recurringLimitTime extends IUserLicenseCycleTypeData {
+export interface IUserLicenseCycleTypeData_recurringLimitTime extends IUserLicenseCycleTypeData, IUserLicenseCycleTypeDataDueAt {
   type: LicenseCycleType.recurringLimitTime,
 
   // requer atualizacao a cada ciclo
   startAtDateUnix: number,
-  endAtDateUnix: number,
   nextRenewDateUnix: number,
 }
-export interface IUserLicenseCycleTypeData_recurringMonthlyFixedDay extends IUserLicenseCycleTypeData {
+export interface IUserLicenseCycleTypeData_recurringMonthlyFixedDay extends IUserLicenseCycleTypeData, IUserLicenseCycleTypeDataDueAt {
   type: LicenseCycleType.recurringMonthlyFixedDay,
 
   // requer atualizacao a cada ciclo
   startAtDateUnix: number,
-  endAtDateUnix: number,
   nextRenewDateUnix: number,
 }
-export interface IUserLicenseCycleTypeData_recurringMonthlyUserDay extends IUserLicenseCycleTypeData {
+export interface IUserLicenseCycleTypeData_recurringMonthlyUserDay extends IUserLicenseCycleTypeData, IUserLicenseCycleTypeDataDueAt {
   type: LicenseCycleType.recurringMonthlyUserDay,
   day: number,
 
   // requer atualizacao a cada ciclo
   startAtDateUnix: number,
-  endAtDateUnix: number,
   nextRenewDateUnix: number,
 }
-export interface IUserLicenseCycleTypeData_recurringYearlyFixedDayAndMonth extends IUserLicenseCycleTypeData {
+export interface IUserLicenseCycleTypeData_recurringYearlyFixedDayAndMonth extends IUserLicenseCycleTypeData, IUserLicenseCycleTypeDataDueAt {
   type: LicenseCycleType.recurringYearlyFixedDayAndMonth,
 
   // requer atualizacao a cada ciclo
   startAtDateUnix: number,
-  endAtDateUnix: number,
   nextRenewDateUnix: number,
 }
 
@@ -226,7 +232,7 @@ export const userSubscriptionStatusOptions: Record<keyof typeof UserSubscription
     canDefault: true,
   },
   grace_period: {
-    desc: 'Vencida/inadimplente, mas ainda com acesso temporario',
+    desc: 'Vencida/inadimplente, mas ainda com acesso temporário',
     additionalDesc: '',
     canDefault: false,
   },
@@ -241,7 +247,7 @@ export const userSubscriptionStatusOptions: Record<keyof typeof UserSubscription
     canDefault: false,
   },
   expired: {
-    desc: 'Ciclo terminou e nao foi renovada',
+    desc: 'Ciclo terminou e nao foi renovado',
     additionalDesc: '',
     canDefault: false,
   },
@@ -276,11 +282,6 @@ export interface IUserSubscription {
 
   status: UserSubscriptionStatus,
   tags?: string,
-
-  webHook?: {
-    baseUrlUuid: string,
-    endpoint: string,
-  }[]
 }
 
 // 

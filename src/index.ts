@@ -58,6 +58,7 @@ import {
   ILicenseDefCycleTypeData_recurringYearlyFixedDayAndMonth,
   ILicenseDefCycleTypeData_unlimited,
   ILicenseDefResource,
+  ILicenseProviderWebhook,
   ILicenseProvider,
   ILicenseResource,
   IUserLicenseCycleTypeData,
@@ -77,14 +78,15 @@ import {
   UserSubscriptionStatus,
   userSubscriptionStatusOptions,
   userSubscriptionStatusActive,
+  type IUserLicenseCycleTypeDataDueAt,
 } from './models'
 
 import {
   type IOutboxEventLm,
-  type IOutboxEventPayloadSubscriptionCreate,
-  type IOutboxEventPayloadSubscriptionResourceInstanceAssign,
-  type IOutboxEventPayloadSubscriptionSaved,
-  OutboxEventType,
+  type IOutboxEventPayloadLmSubscriptionCreate,
+  type IOutboxEventPayloadLmSubscriptionResourceInstanceAssign,
+  type IOutboxEventPayloadLmSubscriptionSaved,
+  OutboxEventTypeLm,
 } from './models/outbox'
 
 import {
@@ -100,6 +102,7 @@ import {
 } from './utils/userSubscription'
 
 export {
+  type IUserLicenseCycleTypeDataDueAt,
   userSubscriptionStatusActive,
   ApiRoutesNames,
   AuthorizationKeys,
@@ -119,6 +122,7 @@ export {
   ILicenseDefCycleTypeData_recurringYearlyFixedDayAndMonth,
   ILicenseDefCycleTypeData_unlimited,
   ILicenseDefResource,
+  ILicenseProviderWebhook,
   ILicenseProvider,
   ILicenseResource,
   IUserLicenseCycleTypeData,
@@ -145,7 +149,7 @@ export {
   licenseResourceMeasurementTypeOptions,
   LicenseResourcesApiClient,
   LicensesDefApiClient,
-  OutboxEventType,
+  OutboxEventTypeLm,
   UsersSubscriptionsApiClient,
   UserSubscriptionCycleTypeKey,
   UserSubscriptionCycleTypeOptions, 
@@ -156,9 +160,9 @@ export {
   type IHubSettingLmResourceWorkgroup,
   type IHubSettingLmUserRegisterSubscription, 
   type IOutboxEventLm, 
-  type IOutboxEventPayloadSubscriptionCreate as IOutboxEventPayloadNewSubscription,
-  type IOutboxEventPayloadSubscriptionResourceInstanceAssign as IOutboxEventPayloadResourceInstanceAssignment,
-  type IOutboxEventPayloadSubscriptionSaved,
+  type IOutboxEventPayloadLmSubscriptionCreate,
+  type IOutboxEventPayloadLmSubscriptionResourceInstanceAssign,
+  type IOutboxEventPayloadLmSubscriptionSaved,
   type IUserLicenseCycleTypeDataPostPayload_limitTime,
   type IUserLicenseCycleTypeDataPostPayload_recurringLimitTime,
   type IUserLicenseCycleTypeDataPostPayload_recurringMonthlyFixedDay,
