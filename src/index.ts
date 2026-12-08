@@ -83,11 +83,16 @@ import {
 
 import {
   type IOutboxEventLm,
-  type IOutboxEventPayloadLmSubscriptionCreate,
-  type IOutboxEventPayloadLmSubscriptionResourceInstanceAssign,
   type IOutboxEventPayloadLmSubscriptionSaved,
   OutboxEventTypeLm,
 } from './models/outbox'
+
+import {
+  type IOutboxEventLmClientIntegrator,
+  type IOutboxEventPayloadLmClientIntegratorSubscriptionCreate,
+  type IOutboxEventPayloadLmClientIntegratorSubscriptionResourceInstanceAssign,
+  OutboxEventTypeLmClientIntegrator,
+} from './models/outboxClientIntegrator'
 
 import {
   LicenseDefUtils,
@@ -160,8 +165,10 @@ export {
   type IHubSettingLmResourceWorkgroup,
   type IHubSettingLmUserRegisterSubscription, 
   type IOutboxEventLm, 
-  type IOutboxEventPayloadLmSubscriptionCreate,
-  type IOutboxEventPayloadLmSubscriptionResourceInstanceAssign,
+  type IOutboxEventLmClientIntegrator,
+  type IOutboxEventPayloadLmClientIntegratorSubscriptionCreate,
+  type IOutboxEventPayloadLmClientIntegratorSubscriptionResourceInstanceAssign,
+  OutboxEventTypeLmClientIntegrator,
   type IOutboxEventPayloadLmSubscriptionSaved,
   type IUserLicenseCycleTypeDataPostPayload_limitTime,
   type IUserLicenseCycleTypeDataPostPayload_recurringLimitTime,
