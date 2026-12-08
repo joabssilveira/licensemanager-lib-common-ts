@@ -7,7 +7,7 @@ export const OutboxEventTypeLmClientIntegrator = {
   subscriptionCreate: 'lmci:subscription_create', // solicitando um novo (emitido por um cliente integrador - nenhum cliente usando ainda)
   subscriptionResourceInstanceAssign: 'lmci:subscription_resource_instance_assign', // solicitando um novo (emitido por um cliente integrador - vddetect_db)
 } as const
-export type OutboxEventTypeLm = typeof OutboxEventTypeLmClientIntegrator[keyof typeof OutboxEventTypeLmClientIntegrator]
+export type OutboxEventTypeLmClientIntegrator = typeof OutboxEventTypeLmClientIntegrator[keyof typeof OutboxEventTypeLmClientIntegrator]
 
 // payload de cada tipo que vai no campo "payload" do registro no banco da tabela outbox_events
 // subsistemas podem extender seus payload de acordo com seus OutboxEventType (estes casos aqui sao dessa natureza)
