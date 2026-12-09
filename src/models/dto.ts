@@ -33,9 +33,14 @@ export interface IUserSubscriptionPostPayload {
 
 // 
 
-export interface IUserSubscriptionInstancePostPayload {
+export interface IUserSubscriptionInstancePostPayload<
+  /**
+   * prop resourceInstanceType
+   */
+  T = UserSubscriptionResourceInstanceType
+> {
   resourceAliasId: string,
   resourceInstanceIdentifier: string,
-  resourceInstanceType: UserSubscriptionResourceInstanceType,
+  resourceInstanceType: T,
   description: string,
 }

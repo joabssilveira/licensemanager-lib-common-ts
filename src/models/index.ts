@@ -1,7 +1,7 @@
 import { AgentType, IIntegrationClient, IUserSharedData, IWorkgroupUnit } from 'datacenter-lib-common-ts';
 
 export interface ILicenseProviderWebhook {
-  uuid: string, 
+  uuid: string,
   url: string,
 }
 
@@ -190,14 +190,19 @@ export const UserSubscriptionResourceInstanceType = {
 export type UserSubscriptionResourceInstanceType = typeof UserSubscriptionResourceInstanceType[keyof typeof UserSubscriptionResourceInstanceType]
 
 // subdoc
-export interface IUserSubscriptionResourceInstance {
+export interface IUserSubscriptionResourceInstance<
+  /**
+   * prop resourceInstanceType
+   */
+  T = UserSubscriptionResourceInstanceType
+> {
   uuid: string,
   resourceAliasId: string,
   // em ILicenseDefResource é definido a quantidade de instancias de um recurso
   // portanto, o maximo de registros na subscription é o maxCount de ILicenseDefResource
   // ex.: se um determinado recurso tem um maxCount de 2, devem existir no maximo 2 (instancias) de IUserSubscriptionResources na assinatura (subscription)
   resourceInstanceIdentifier: string,
-  resourceInstanceType: UserSubscriptionResourceInstanceType,
+  resourceInstanceType: T,
   description: string,
 }
 

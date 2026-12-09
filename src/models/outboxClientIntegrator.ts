@@ -1,4 +1,5 @@
 import { IOutboxEvent } from "datacenter-lib-common-ts"
+import { UserSubscriptionResourceInstanceType } from "."
 import { IUserSubscriptionInstancePostPayload, IUserSubscriptionPostPayload } from "./dto"
 
 // tipos de outbox_events
@@ -16,19 +17,29 @@ export interface IOutboxEventPayloadLmClientIntegratorSubscriptionCreate extends
 
 }
 
-export interface IOutboxEventPayloadLmClientIntegratorSubscriptionResourceInstanceAssign extends IUserSubscriptionInstancePostPayload {
+export interface IOutboxEventPayloadLmClientIntegratorSubscriptionResourceInstanceAssign<
+  /**
+   * prop IUserSubscriptionInstancePostPayload.resourceInstanceType
+   */
+  T = UserSubscriptionResourceInstanceType
+> extends IUserSubscriptionInstancePostPayload<T> {
   subscriptionUuid: string
 }
 
 // representa o registro na tabela outbox_events pra quem vai integrar via outbox
 // o lm nao cria esse modelo no seu banco, deve ser usado pelo cliente integrador
 // o agent do lm consome esse modelo a partir do banco do integrador
-export interface IOutboxEventLmClientIntegrator extends IOutboxEvent<
+export interface IOutboxEventLmClientIntegrator<
+  /**
+   * prop IOutboxEventPayloadLmClientIntegratorSubscriptionResourceInstanceAssign.IUserSubscriptionInstancePostPayload.resourceInstanceType
+   */
+  T = UserSubscriptionResourceInstanceType
+> extends IOutboxEvent<
   // o sistema integrador solicita a criacao de uma assinatura ou atribuicao de uma instancia de recurso a uma assinatura ja existente
   // por hora nenhum integrador esta solicitando criacao de assinatura
   // a unica via que ha uma solicitacao de assinatura é pelo agent do proprio lm pra o usuario do datacenter quando ha uma configuracao default no hubsettings 
   typeof OutboxEventTypeLmClientIntegrator.subscriptionCreate | typeof OutboxEventTypeLmClientIntegrator.subscriptionResourceInstanceAssign,
-  IOutboxEventPayloadLmClientIntegratorSubscriptionCreate | IOutboxEventPayloadLmClientIntegratorSubscriptionResourceInstanceAssign
+  IOutboxEventPayloadLmClientIntegratorSubscriptionCreate | IOutboxEventPayloadLmClientIntegratorSubscriptionResourceInstanceAssign<T>
 > {
 
 }
