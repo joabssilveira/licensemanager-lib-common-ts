@@ -1,11 +1,11 @@
-import { AgentType, IIntegrationClient, IUserSharedData, IWorkgroupUnit } from 'datacenter-lib-common-ts';
+import { AgentType, IIntegrationClient, IModel, IUserSharedData, IWorkgroupUnit } from 'datacenter-lib-common-ts';
 
 export interface ILicenseProviderWebhook {
   uuid: string,
   url: string,
 }
 
-export interface ILicenseProvider {
+export interface ILicenseProvider extends IModel {
   tags?: string,
 
   workgroupUnitUuid: string, // primray key one to one
@@ -93,7 +93,7 @@ export const licenseResourceMeasurementTypeOptions: Record<keyof typeof LicenseR
   },
 }
 
-export interface ILicenseResource {
+export interface ILicenseResource extends IModel {
   uuid: string,
   aliasId: string,
   description: string,
@@ -118,7 +118,7 @@ export enum LicenseDefScope {
   restricted = 2,
 }
 
-export interface ILicenseDef {
+export interface ILicenseDef extends IModel {
   uuid: string,
   description: string,
   cycleTypeData: ILicenseDefCycleTypeData, // subdoc
@@ -264,7 +264,7 @@ export const userSubscriptionStatusOptions: Record<keyof typeof UserSubscription
 }
 export const userSubscriptionStatusActive = [UserSubscriptionStatus.trial, UserSubscriptionStatus.active, UserSubscriptionStatus.grace_period]
 
-export interface IUserSubscription {
+export interface IUserSubscription extends IModel {
   uuid: string,
 
   agentUuid: string,
